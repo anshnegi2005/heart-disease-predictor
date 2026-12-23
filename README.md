@@ -1,20 +1,20 @@
 # 🫀 Heart Disease Risk Predictor
 
-Heart Disease Risk Predictor is a machine learning web application built using Python, Streamlit, and Scikit-learn. It predicts the likelihood of heart disease based on clinical parameters and provides risk probability, prediction history, and interactive data visualizations through an intuitive dashboard.
+Heart Disease Risk Predictor is a machine learning web application built using Python, Streamlit, and Scikit-learn. It estimates the likelihood of heart disease based on clinical parameters and provides risk probability, prediction history, and interactive visualizations through an intuitive dashboard.
 
 ## ✨ Features
 
 - **Heart Disease Prediction:** Predict High Risk or Low Risk based on patient clinical parameters.
 - **Risk Probability:** Display prediction probability with a visual progress bar.
 - **Input Validation:** Validate Resting Blood Pressure (50–250 mm Hg) and Cholesterol (100–600 mg/dl).
-- **Feature Alignment:** Automatically align input features with the original training columns.
+- **Feature Alignment:** Align input features with the exact training columns.
 - **Data Preprocessing:** Apply the saved StandardScaler before making predictions.
-- **Prediction History:** Automatically store prediction records with timestamps in a CSV file.
-- **Records Management:** View total predictions, High Risk cases, and Low Risk cases.
+- **Auto CSV Logging:** Automatically save every prediction with a timestamp in `data/prediction.csv`.
+- **Prediction Records:** View total scans, High Risk cases, and Low Risk cases.
 - **CSV Download:** Download prediction history for future reference.
-- **Delete Records:** Clear previously saved prediction logs.
-- **Analysis Dashboard:** Visualize risk distribution, age distribution by risk, and Cholesterol vs. Resting Blood Pressure.
-- **Saved Model Artifacts:** Load the trained model, scaler, and feature columns using Joblib.
+- **Delete Records:** Delete previously saved prediction logs.
+- **Analysis Dashboard:** Visualize Risk Count, Age Distribution by Risk, and Cholesterol vs. Resting BP.
+- **Model Artifacts:** Load the trained model, scaler, and feature columns using Joblib.
 
 ## 🛠️ Technologies Used
 
@@ -31,7 +31,7 @@ Heart Disease Risk Predictor is a machine learning web application built using P
 
 ### 1. Install Required Software
 
-Make sure the following software is installed on your system:
+Make sure the following software is installed:
 
 - Python
 - Git
@@ -55,16 +55,16 @@ Make sure the following software is installed on your system:
 
 ### 5. Clone the Repository
 
-Run the following command:
+Run the following command in the VS Code terminal:
 
 ```bash
-git clone https://github.com/anshnegi2005/Heart-Disease-Risk-Predictor.git
+git clone https://github.com/anshnegi2005/heart-disease-predictor.git
 ```
 
 ### 6. Navigate to the Project Directory
 
 ```bash
-cd Heart-Disease-Risk-Predictor
+cd heart-disease-predictor
 ```
 
 ### 7. Create a Virtual Environment
@@ -141,7 +141,7 @@ The application provides interactive visualizations to analyze prediction record
 - Prediction records are stored locally in `data/prediction.csv`.
 - Trained model artifacts are loaded from the `model/` directory.
 - No external database is required.
-- Patient prediction records remain stored locally on the user's system.
+- Prediction history is maintained locally on the user's system.
 
 **Disclaimer:** This application is developed for educational and risk estimation purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.
 
@@ -149,7 +149,7 @@ The application provides interactive visualizations to analyze prediction record
 
 **Ansh Negi**
 
-- GitHub: [@anshnegi2005](https://github.com/anshnegi2005)
+GitHub: [@anshnegi2005](https://github.com/anshnegi2005)
 
 ---
 
