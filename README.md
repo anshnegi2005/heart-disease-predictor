@@ -1,109 +1,73 @@
-# 🫀 Heart Disease Risk Predictor
-
-An interactive **Machine Learning web application** built with **Streamlit** that predicts the risk of heart disease based on patient clinical parameters. It features real-time input validation, risk probability estimation, automatic CSV logging, and interactive data visualizations.
-
----
-
-## ✨ Key Features
-
-- **Real-Time Risk Prediction:** Predicts **High Risk** or **Low Risk** with a probability progress bar using a pre-trained ML model and scaler.
-- **Input Validation:** Built-in checks for critical vitals (Resting BP between 50–250 mm Hg and Cholesterol between 100–600 mg/dl).
-- **Automatic CSV Logging:** Every prediction is automatically saved with a timestamp to `data/prediction.csv`.
-- **CSV Records Management:** View summary metrics (Total Scans, High Risk, Low Risk), inspect saved records, download the CSV, or clear logs with one click.
-- **Interactive Analysis Dashboard:** Dark-themed visualizations using Matplotlib & Seaborn (Risk Count, Age Distribution by Risk, and Cholesterol vs. Resting BP).
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend / Web App:** Streamlit
-- **Data Manipulation:** Pandas
-- **Machine Learning & Serialization:** Scikit-learn, Joblib
-- **Data Visualization:** Matplotlib, Seaborn
-
----
-
-## 📂 Project Structure
-
-```text
-heart-disease-predictor/
-├── app.py                  # Main Streamlit application
-├── requirements.txt        # Python dependencies
-├── model/                  # Saved ML artifacts
-│   ├── heart_model.pkl
-│   ├── heart_scaler.pkl
-│   └── heart_columns.pkl
-├── data/                   # Auto-generated prediction logs
-│   └── prediction.csv
-└── README.md               # Project documentation
-```
-
----
-
-## 🚀 Setup & Installation Guide (VS Code)
-
-Follow these step-by-step instructions to set up and run the project locally:
-
-### 1. Create or Clone the Project Folder
-Create a new folder named `heart-disease-predictor` (or clone this repository from GitHub) and place all the files (`app.py`, `requirements.txt`, and the `model/` folder) inside it.
-
-```bash
-git clone [https://github.com/](https://github.com/)<your-username>/heart-disease-predictor.git
-```
-
-### 2. Open the Project in VS Code
-1. Launch **VS Code**.
-2. Go to **File → Open Folder...**
-3. Select your `heart-disease-predictor` folder and click **Select Folder**.
-
-### 3. Open the Integrated Terminal & Run Commands
-Open the terminal in VS Code using **`Ctrl + ~`** (or **Terminal → New Terminal**), then run the following commands one by one:
-
-**Step A: Create and activate a virtual environment (Recommended)**
-- On **Windows**:
-  ```bash
-  python -m venv .venv
-  .venv\Scripts\activate
-  ```
-- On **macOS / Linux**:
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate
-  ```
-
-**Step B: Install required dependencies**
-```bash
+🫀 Heart Disease Risk Predictor
+Heart Disease Risk Predictor is a machine learning web application built using Python, Streamlit, and Scikit-learn. It estimates a patient's heart disease risk from clinical parameters, validates inputs, logs predictions to CSV, and displays interactive analysis charts.
+✨ Features
+- Predict Dashboard: Estimate High Risk or Low Risk along with a risk probability progress bar.
+- Input Validation: Validates Resting BP (50–250 mm Hg) and Cholesterol (100–600 mg/dl) before running inference.
+- Feature Alignment: Maps inputs to the exact training feature columns and applies the saved scaler.
+- Auto CSV Logging: Saves every prediction with a timestamp to `data/prediction.csv`.
+- CSV Records: View total scans, High Risk count, Low Risk count, download CSV, or delete logs.
+- Analysis Dashboard: Visualize Risk Count, Age by Risk, and Cholesterol vs. Resting BP.
+- Model Artifacts: Loads `heart_model.pkl`, `heart_scaler.pkl`, and `heart_columns.pkl` from the `model/` folder.
+🛠️ Technologies Used
+- Python
+- Streamlit
+- Scikit-learn
+- Joblib
+- Pandas
+- Matplotlib
+- Seaborn
+⚙️ Installation & Setup
+1. Install Required Software
+Make sure the following software is installed:
+- Python
+- Git
+- Visual Studio Code
+2. Create a Project Folder
+- Create a new folder on your Desktop.
+- Name it Projects.
+3. Open the Folder in VS Code
+- Open Visual Studio Code.
+- Click on File → Open Folder.
+- Select the Projects folder.
+4. Open VS Code Terminal
+- Click on Terminal → New Terminal.
+- A terminal will open at the bottom of VS Code.
+5. Clone the Repository
+Run this command in the VS Code terminal:
+git clone https://github.com/anshnegi2005/Heart-Disease-Risk-Predictor.git
+6. Navigate to the Project Directory
+cd Heart-Disease-Risk-Predictor
+7. Create a Virtual Environment
+python -m venv venv
+8. Activate the Virtual Environment
+Windows:
+venv\Scripts\activate
+9. Install Dependencies
 pip install -r requirements.txt
-```
-*(If you don't have a `requirements.txt` file yet, install them directly:)*
-```bash
-pip install streamlit pandas joblib scikit-learn matplotlib seaborn
-```
-
-**Step C: Run the Streamlit app**
-```bash
+10. Verify Model Files
+Make sure these files are present inside the `model` folder:
+- model/heart_model.pkl
+- model/heart_scaler.pkl
+- model/heart_columns.pkl
+The application automatically creates the `data` folder and `data/prediction.csv` when the first prediction is saved.
+11. Run the Application
 streamlit run app.py
-```
-
-The app will automatically open in your default browser at `http://localhost:8501`.
-
----
-
-## 🖥️ How to Use
-
-1. **✨ Predict:** Enter patient profile details and clinical vitals, then click **Predict & Save to CSV**.
-2. **📁 CSV Records:** Track total scans, inspect the prediction history table, download the dataset, or delete old logs.
-3. **📊 View Analysis:** Explore visual trends across all logged predictions.
-
----
-
-## ⚠️ Disclaimer
-
-This application is built strictly for **educational and risk estimation purposes** using machine learning. It is **not** a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for medical concerns.
-
----
-
-## 👨‍💻 Author
-
-**Ansh Singh Negi**  
-Aspiring Data Analyst & Machine Learning Engineer
+The application will open in your browser at:
+http://localhost:8501
+🩺 Clinical Inputs Used
+- Age, Sex, Chest Pain Type (ATA, NAP, ASY, TA)
+- Resting BP, Cholesterol, Fasting BS
+- Resting ECG, Max HR, Exercise Angina, Oldpeak, ST Slope
+📊 Analysis & Visualization
+Heart Disease Risk Predictor provides visualizations for:
+- Risk Count (Low Risk vs. High Risk)
+- Age Distribution by Risk
+- Cholesterol vs. Resting BP
+🔐 Security & Data Handling
+- Virtual environments (`venv/`) and cache files are excluded using `.gitignore`.
+- Prediction logs in `data/prediction.csv` are generated locally for tracking.
+- Disclaimer: This app is for educational and risk estimation purposes only, not medical diagnosis.
+👨‍💻 Author
+Ansh Negi
+GitHub: @anshnegi2005
+⭐ If you find this project useful, consider giving it a star!
